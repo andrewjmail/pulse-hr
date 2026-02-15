@@ -1,0 +1,11 @@
+tls:
+  certificates:
+    - certFile: /etc/traefik/certs/pulse-hr.test.pem
+      keyFile: /etc/traefik/certs/pulse-hr.test-key.pem
+
+  # Add this to force Traefik to use this cert for the domain
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /etc/traefik/certs/pulse-hr.test.pem
+        keyFile: /etc/traefik/certs/pulse-hr.test-key.pem

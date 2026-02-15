@@ -1,0 +1,21 @@
+{
+  "name": "Laravel PHP 8.4 Dev Environment",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "app",
+  "workspaceFolder": "/var/www",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "laravel.laravel-vscode",             // The Official Pack
+        "amiralizadeh94.laravel-extra-intellisense", // For route/config autocomplete
+        "xdebug.php-debug",                   // For debugging
+        "mikestead.dotenv"                    // For .env highlighting
+      ],
+      "settings": {
+        "php.suggest.basic": false,           // Disables built-in VS Code suggestions to avoid duplicates
+        "intelephense.environment.phpVersion": "8.4.0"
+      }
+    }
+  },
+  "remoteUser": "www",
+}

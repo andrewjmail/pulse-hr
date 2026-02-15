@@ -22,3 +22,5 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+certs/*.pem
+!certs/.gitkeep
