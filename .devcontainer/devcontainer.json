@@ -7,6 +7,7 @@
     "vscode": {
       "extensions": [
         "laravel.laravel-vscode",             // The Official Pack
+        "bmewburn.vscode-intelephense-client",
         "amiralizadeh94.laravel-extra-intellisense", // For route/config autocomplete
         "xdebug.php-debug",                   // For debugging
         "mikestead.dotenv"                    // For .env highlighting
