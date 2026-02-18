@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Company;
 use App\Models\Site;
 use App\Models\Team;
 

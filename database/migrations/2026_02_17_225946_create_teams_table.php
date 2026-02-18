@@ -15,13 +15,13 @@ return new class extends Migration
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
             $table->foreignId('company_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('site_id')->nullable()->constrained()->nullOnDelete(); 
-            
+            $table->foreignId('site_id')->nullable()->constrained()->nullOnDelete();
+
             $table->string('name');
             $table->string('slug');
             $table->string('type')->default(TeamType::DEPARTMENT->value);
             $table->text('description')->nullable();
-            
+
             $table->foreignId('parent_id')->nullable()->constrained('teams')->nullOnDelete();
 
             $table->timestamp('inactive_at')->nullable();

@@ -1,9 +1,9 @@
 <?php
 
+use App\Enums\CompanyStatus;
 use App\Models\Company;
 use App\Models\Site;
 use App\Models\Team;
-use App\Enums\CompanyStatus;
 
 test('it has many sites', function () {
     $company = Company::factory()
@@ -25,7 +25,7 @@ test('it has many teams', function () {
 
 test('it supports soft deletes', function () {
     $company = Company::factory()->create();
-    
+
     $company->delete();
 
     expect($company->trashed())->toBeTrue();

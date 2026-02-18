@@ -22,6 +22,6 @@ class PulseEnumMakeCommand extends EnumMakeCommand
     protected function getDefaultNamespace($rootNamespace)
     {
         // This tells Artisan to look in app/Enums instead of app/
-        return $rootNamespace . '\Enums';
+        return $rootNamespace.'\Enums';
     }
 }

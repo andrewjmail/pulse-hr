@@ -2,9 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Site;
-use App\Models\Company;
 use App\Enums\SiteStatus;
+use App\Models\Company;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SiteFactory extends Factory
@@ -13,7 +12,7 @@ class SiteFactory extends Factory
     {
         return [
             'company_id' => Company::factory(),
-            'name' => $this->faker->city() . ' Office',
+            'name' => $this->faker->city().' Office',
             'status' => SiteStatus::ACTIVE,
             'inactive_at' => null,
         ];

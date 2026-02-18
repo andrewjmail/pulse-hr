@@ -19,12 +19,12 @@ return new class extends Migration
             $table->string('slug');
 
             $table->string('status')->default(SiteStatus::ACTIVE->value);
-            
+
             // The "History"
             $table->timestamp('inactive_at')->nullable();
-            
-            $table->unique(['company_id', 'slug']); 
-            
+
+            $table->unique(['company_id', 'slug']);
+
             $table->softDeletes();
             $table->timestamps();
         });

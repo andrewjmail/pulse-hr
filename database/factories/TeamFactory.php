@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\TeamType;
-use App\Models\Site;
 use App\Models\Company;
+use App\Models\Site;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TeamFactory extends Factory
@@ -14,7 +14,7 @@ class TeamFactory extends Factory
         return [
             'company_id' => Company::factory(),
             'site_id' => Site::factory(),
-            'name' => $this->faker->jobTitle() . ' ' . $this->faker->randomElement(['Department', 'Squad', 'Team']),
+            'name' => $this->faker->jobTitle().' '.$this->faker->randomElement(['Department', 'Squad', 'Team']),
             'type' => $this->faker->randomElement(TeamType::cases()),
             'description' => $this->faker->sentence(),
             'inactive_at' => null,

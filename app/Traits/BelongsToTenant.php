@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Traits;
 
@@ -15,7 +15,7 @@ trait BelongsToTenant
             }
         });
 
-        // 2. AUTO-SAVE: Every time you create a new record, 
+        // 2. AUTO-SAVE: Every time you create a new record,
         // the company_id is set automatically.
         static::creating(function ($model) {
             if (app()->bound('currentCompany')) {
