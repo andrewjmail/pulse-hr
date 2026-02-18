@@ -14,10 +14,9 @@ class CompanyFactory extends Factory
     {
         return [
             'name' => $this->faker->company(),
-            // 'slug' is handled by the Model boot method
-            'brand_color' => $this->faker->safeHexColor(),
+            'slug' => fn (array $attributes) => str($attributes['name'])->slug(),
             'status' => CompanyStatus::ACTIVE,
-            'trial_ends_at' => now()->addDays(14),
+
         ];
     }
 

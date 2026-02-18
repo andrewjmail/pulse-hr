@@ -1,0 +1,39 @@
+<?php
+
+use App\Models\Company;
+use App\Models\Site;
+use App\Models\Team;
+use App\Enums\CompanyStatus;
+
+test('it has many sites', function () {
+    $company = Company::factory()
+        ->has(Site::factory()->count(3))
+        ->create();
+
+    expect($company->sites)->toHaveCount(3)
+        ->and($company->sites->first())->toBeInstanceOf(Site::class);
+});
+
+test('it has many teams', function () {
+    $company = Company::factory()
+        ->has(Team::factory()->count(2))
+        ->create();
+
+    expect($company->teams)->toHaveCount(2)
+        ->and($company->teams->first())->toBeInstanceOf(Team::class);
+});
+
+test('it supports soft deletes', function () {
+    $company = Company::factory()->create();
+    
+    $company->delete();
+
+    expect($company->trashed())->toBeTrue();
+});
+
+test('it casts status to CompanyStatus enum', function () {
+    $company = Company::factory()->create(['status' => CompanyStatus::SUSPENDED]);
+
+    expect($company->status)->toBeInstanceOf(CompanyStatus::class)
+        ->and($company->status)->toBe(CompanyStatus::SUSPENDED);
+});
