@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use App\Models\Company;
 use Illuminate\Database\Eloquent\Builder;
 
 trait BelongsToTenant

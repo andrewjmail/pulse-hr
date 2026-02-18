@@ -12,3 +12,8 @@ test('it has many teams', function () {
     expect($site->teams)->toHaveCount(3)
         ->and($site->teams->first())->toBeInstanceOf(Team::class);
 });
+
+test('it automatically generates a slug from the name', function () {
+    $site = Site::factory()->create(['name' => 'Test Site']);
+    expect($site->slug)->toBe('test-site');
+});

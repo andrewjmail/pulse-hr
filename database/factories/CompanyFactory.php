@@ -14,7 +14,6 @@ class CompanyFactory extends Factory
     {
         return [
             'name' => $this->faker->company(),
-            'slug' => fn (array $attributes) => str($attributes['name'])->slug(),
             'status' => CompanyStatus::ACTIVE,
 
         ];

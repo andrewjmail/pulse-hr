@@ -37,3 +37,8 @@ test('it casts status to CompanyStatus enum', function () {
     expect($company->status)->toBeInstanceOf(CompanyStatus::class)
         ->and($company->status)->toBe(CompanyStatus::SUSPENDED);
 });
+
+test('it automatically generates a slug from the name', function () {
+    $company = Company::factory()->create(['name' => 'Global Tech Solutions']);
+    expect($company->slug)->toBe('global-tech-solutions');
+});
