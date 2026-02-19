@@ -4,6 +4,7 @@ use App\Models\Site;
 use App\Models\Team;
 
 test('it has many teams', function () {
+    /** @var Site $site */
     $site = Site::factory()
         ->has(Team::factory()->count(3))
         ->create();
@@ -13,6 +14,7 @@ test('it has many teams', function () {
 });
 
 test('it automatically generates a slug from the name', function () {
+    /** @var Site $site */
     $site = Site::factory()->create(['name' => 'Test Site']);
     expect($site->slug)->toBe('test-site');
 });

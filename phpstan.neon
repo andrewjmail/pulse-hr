@@ -1,0 +1,17 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - phpstan-baseline.neon
+
+parameters:
+    paths:
+        - app/
+        - database/
+        - tests/
+
+    level: 5
+
+    ignoreErrors:
+        - message: '#Call to an undefined method PHPUnit\\Framework\\TestCase::(actingAs|assertGuest|assertAuthenticated|get|post|put|delete)#'
+        

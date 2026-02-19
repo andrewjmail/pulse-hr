@@ -3,10 +3,15 @@
 namespace App\Models;
 
 use App\Traits\HasSlug;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property-read Company $company
+ * @property-read Site $site
+ */
 class Team extends Model
 {
     /** @use HasFactory<\Database\Factories\TeamFactory> */
@@ -19,14 +24,6 @@ class Team extends Model
         ];
     }
 
-    /**
-     * Scope a query to only include active teams.
-     */
-    public function scopeActive($query)
-    {
-        return $query->whereNull('inactive_at');
-    }
-
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
@@ -35,5 +32,13 @@ class Team extends Model
     public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class);
+    }
+
+    /**
+     * Scope a query to only include active teams.
+     */
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->whereNull('inactive_at');
     }
 }
